@@ -36,6 +36,9 @@ def main():
 
     parser = PageParser()
     parser.feed(html)
+    
+    print("RESPONSE PREVIEW:")
+    print(html[:1000])
 
     print("Page title:", parser.title_text)
     print("HTML length:", len(html))
