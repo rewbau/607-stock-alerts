@@ -1,0 +1,36 @@
+
+name: 607 Stock Alerts
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test-discord:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Send Discord test notification
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: |
+          if [ -z "$DISCORD_WEBHOOK_URL" ]; then
+            echo "Discord webhook secret is missing"
+            exit 1
+          fi
+
+          curl --fail-with-body -X POST \
+            -H "Content-Type: application/json" \
+            -d '{
+              "username": "607 Stock Alerts",
+              "embeds": [{
+                "title": "🐉 607 Stock Alerts is Online!",
+                "description": "Your Pokémon TCG stock alert system has successfully connected to Discord.",
+                "color": 16711935,
+                "fields": [
+                  {"name": "Retailers", "value": "Best Buy\nTarget\nPokémon Center"},
+                  {"name": "Coverage", "value": "English and Japanese Pokémon TCG"}
+                ],
+                "footer": {"text": "607 Pokémon Community"}
+              }]
+            }' \
+            "$DISCORD_WEBHOOK_URL"
